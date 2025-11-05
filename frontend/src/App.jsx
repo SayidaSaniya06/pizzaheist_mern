@@ -38,15 +38,17 @@ export default function App() {
   }, []);
 
   // Fetch Products based on Category / Search
-  useEffect(() => {
-    const params = {};
-    if (selectedCategory) params.categoryId = selectedCategory;
-    if (searchTerm) params.search = searchTerm;
+    useEffect(() => {
+      const params = {};
+      if (selectedCategory && selectedCategory !== 'categories' && selectedCategory !== 'products') {
+        params.categoryId = selectedCategory;
+      }
+      if (searchTerm) params.search = searchTerm;
 
-    API.get('/products/list', { params })
-      .then((r) => setProducts(r.data))
-      .catch(console.error);
-  }, [selectedCategory, searchTerm]);
+      API.get('/products/list', { params })
+        .then((r) => setProducts(r.data))
+        .catch(console.error);
+    }, [selectedCategory, searchTerm]);
 
   //  Render UI
   return (
