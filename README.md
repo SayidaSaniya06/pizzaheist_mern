@@ -1,37 +1,36 @@
-## How to Run the Project
+# How to Run the Project
 
-# 1. Clone the repository
+## 1. Clone the repository
 
 git clone <repository-url>
 cd <project-folder>
 
-# 2. Install dependencies
-cd frontend
-npm install
+## 2. Install dependencies
+* 1. cd frontend
+*    npm install
 
-cd backend
-npm install
+* 2. cd backend
+*    npm install
 
-# 3. Run the project
-- Initialise the db with sample data
+## 3. Run the project
+- 3.1 Initialise the db with sample data
+* 1. cd backend/utils
+*    node seeds.js
 
-cd backend/utils
-node seeds.js
+- 3.2 Run backend first
+* 2. cd backend
+*    node server.js
 
-- Run backend first
-cd backend
-node server.js
+- 3.3 Run forntend
+* 3. cd frontend
+*    npm run dev
 
-- Run forntend
-cd frontend
-npm run dev
-
-## API Testing:
+# API Testing:
 
 ## 1. Get Category list:
-End point: http://localhost:5000/api/category/list
-Method: GET
-Sample Response:
+- End point: http://localhost:5000/api/category/list
+- Method: GET
+- Sample Response:
 [
     {
         "_id": "6909464604bfd8dd73ef43fd",
@@ -57,9 +56,9 @@ Sample Response:
 ]
 
 ## 2. Get Products list:
-End point: http://localhost:5000/api/products/list
-Method : GET
-Sample Response:
+- End point: http://localhost:5000/api/products/list
+- Method : GET
+- Sample Response:
 [
     {
         "_id": "6909464604bfd8dd73ef4401",
